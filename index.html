@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HTML, Banco de Dados e Mobile — Integração</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>HTML, Banco de Dados e Mobile: como se integram</h1>
+        <button id="menu-toggle" class="menu-toggle" aria-expanded="false">☰</button>
+        <nav id="site-nav" class="site-nav" aria-label="Navegação principal">
+          <a href="#intro">Introdução</a>
+          <a href="#html">HTML / Web</a>
+          <a href="#db">Banco de Dados</a>
+          <a href="#mobile">Mobile</a>
+          <a href="#integ">Integração</a>
+          <a href="#exemplos">Exemplos</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="intro">
+        <h2>Introdução</h2>
+        <p>Este site apresenta uma pesquisa teórica sobre HTML, bancos de dados e aplicativos mobile, explicando o papel de cada um, como se comunicam e como se integram em sistemas reais. Incluímos exemplos práticos para ilustrar o fluxo completo.</p>
+      </section>
+
+      <section id="html">
+        <h2>O que é HTML e como funciona no front-end</h2>
+        <p>HTML (HyperText Markup Language) é a linguagem de marcação usada para estruturar conteúdo na web. Ele define elementos como títulos, parágrafos, listas, links, imagens e formulários.</p>
+        <h3>Como funciona no front-end</h3>
+        <ul>
+          <li>O navegador faz requisições HTTP para obter arquivos HTML, CSS e JavaScript.</li>
+          <li>O HTML descreve a estrutura da página; o CSS descreve seu estilo; o JavaScript adiciona comportamento dinâmico.</li>
+          <li>O DOM (Document Object Model) é a representação em memória do HTML que o JavaScript pode manipular.</li>
+        </ul>
+      </section>
+
+      <section id="db">
+        <h2>O que é um banco de dados e por que é importante</h2>
+        <p>Banco de dados é um sistema organizado para armazenar, consultar e gerenciar dados. Pode ser relacional (SQL) ou não relacional (NoSQL).</p>
+        <h3>Importância</h3>
+        <ul>
+          <li>Persistência: mantém dados entre sessões e reinicializações.</li>
+          <li>Integridade: aplica regras e relações entre dados (quando relacional).</li>
+          <li>Escalabilidade: permite lidar com grandes volumes de dados e muitos usuários.</li>
+          <li>Performance: índices e caches melhoram a velocidade de acesso.</li>
+        </ul>
+      </section>
+
+      <section id="mobile">
+        <h2>O que são aplicativos mobile e como se comunicam com servidores</h2>
+        <p>Aplicativos mobile são programas compilados para rodar em smartphones ou tablets (iOS/Android). Eles podem ser nativos, híbridos ou baseados em web.</p>
+        <h3>Comunicação com servidores</h3>
+        <ul>
+          <li>APIs (geralmente HTTP/HTTPS) expõem endpoints que o app consome.</li>
+          <li>Formato comum de troca: JSON; às vezes XML ou Protobuf.</li>
+          <li>AUTENTICAÇÃO: tokens (JWT, OAuth), chaves de API ou sessões seguras.</li>
+          <li>Sincronização offline: o app pode armazenar dados localmente e sincronizar quando online.</li>
+        </ul>
+      </section>
+
+      <section id="integ">
+        <h2>Integração entre HTML, banco de dados e mobile</h2>
+        <p>Em sistemas reais, cada peça tem um papel claro:</p>
+        <ol>
+          <li>Front-end (HTML/CSS/JS) apresenta a interface para o usuário; em aplicações web, o HTML é servido pelo servidor ou gerado no cliente.</li>
+          <li>Back-end fornece a lógica de negócio e APIs que expõem dados e operações.</li>
+          <li>Banco de dados persiste os dados que o back-end manipula.</li>
+          <li>Apps mobile consomem as mesmas APIs que o front-end ou APIs específicas para mobile.</li>
+        </ol>
+        <p>Fluxo simplificado:</p>
+        <p>Usuário -> Front-end / App -> Requisição HTTP -> API (back-end) -> Banco de dados -> Resposta -> Front-end / App</p>
+      </section>
+
+      <section id="exemplos">
+        <h2>Exemplos práticos</h2>
+        <article>
+          <h3>Exemplo: iFood (fluxo simplificado)</h3>
+          <p>Usuário abre o app (mobile) ou site (web), escolhe restaurante e itens. O app faz requisições à API do iFood para obter cardápios e criar pedidos. O back-end valida o pedido, persiste no banco (pedidos, itens, usuário) e notifica o restaurante. Sistemas de mensageria (fila) e microserviços costumam ser usados para escalar operação.</p>
+          <details>
+            <summary>Fluxo técnico</summary>
+            <ol>
+              <li>App/web solicita lista de restaurantes (GET /restaurants).</li>
+              <li>API consulta banco de dados e retorna JSON com dados.</li>
+              <li>Ao finalizar pedido, app faz POST /orders com token do usuário.</li>
+              <li>Back-end grava pedido (ordens, itens) no banco e envia evento para serviço de entrega.</li>
+            </ol>
+          </details>
+        </article>
+
+        <article>
+          <h3>Exemplo: Nubank (fluxo simplificado)</h3>
+          <p>Nubank combina web e mobile com back-ends altamente escaláveis. A camada de banco de dados e serviços financeiros é crítica e protegida por autenticação forte. Logs, auditoria e criptografia são essenciais.</p>
+          <details>
+            <summary>Fluxo técnico</summary>
+            <ol>
+              <li>App solicita extrato (GET /statements).</li>
+              <li>API autentica o usuário, consulta serviços internos e bancos (SQL/NoSQL) e retorna dados.</li>
+              <li>Operações sensíveis exigem múltiplas verificações, logs e notificações em tempo real.</li>
+            </ol>
+          </details>
+        </article>
+      </section>
+
+      <footer class="site-footer">
+        <p>Projeto: Integração Web, Banco de Dados e Mobile — Conteúdo educacional.</p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
